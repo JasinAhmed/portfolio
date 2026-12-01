@@ -67,7 +67,7 @@
       background-color 250ms,
       border-color 250ms,
       opacity 250ms,
-      translate 400ms var(--ease-out);
+      translate 200ms ease-out;
 
     svg {
       fill: currentColor;

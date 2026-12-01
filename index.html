@@ -6,12 +6,32 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Ik laad de vette letter van mijn naam vooraf, zodat de hero meteen goed staat. -->
+    <link
+      rel="preload"
+      href="/fonts/GeneralSans-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
     <meta
       name="description"
       content="Jasin Ahmed’s portfolio. Front-end development student looking for an internship."
     />
 
     <title>Jasin Ahmed | Front-end developer</title>
+
+    <!-- Progressive enhancement: cross-document view transitions zijn nog niet baseline.
+         Deze regel staat hier en niet in index.css, zodat de browser hem meteen heeft
+         (ook tijdens npm run dev). De animaties zelf staan in index.css. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
 
     <!-- Ik zet het opgeslagen thema voordat de pagina tekent, zo flitst er niets. -->
     <!-- Zonder JavaScript volgt de site gewoon het thema van het systeem. -->

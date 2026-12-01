@@ -1,20 +1,27 @@
+/* woff2 is veel kleiner dan ttf. De ttf blijft als fallback voor oude browsers. */
 @font-face {
   font-family: 'General Sans';
-  src: url('/fonts/GeneralSans-Regular.ttf') format('truetype');
+  src:
+    url('/fonts/GeneralSans-Regular.woff2') format('woff2'),
+    url('/fonts/GeneralSans-Regular.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'General Sans';
-  src: url('/fonts/GeneralSans-Semibold.ttf') format('truetype');
+  src:
+    url('/fonts/GeneralSans-Semibold.woff2') format('woff2'),
+    url('/fonts/GeneralSans-Semibold.ttf') format('truetype');
   font-weight: 600;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'General Sans';
-  src: url('/fonts/GeneralSans-Bold.ttf') format('truetype');
+  src:
+    url('/fonts/GeneralSans-Bold.woff2') format('woff2'),
+    url('/fonts/GeneralSans-Bold.ttf') format('truetype');
   font-weight: 700;
   font-display: swap;
 }
@@ -185,20 +192,32 @@ main > section {
     scroll-behavior: smooth;
   }
 
-  /* Progressive enhancement: cross-document view transitions zijn nog niet baseline.
+  /* De pagina-overgang zelf staat aan in index.html (@view-transition).
      Browsers zonder ondersteuning laden de nieuwe pagina gewoon direct. */
-  @view-transition {
-    navigation: auto;
+  /* Bij een andere pagina zakt de oude pagina weg, zie je even een groen vlak
+     en schuift de nieuwe pagina als een gordijn van onder omhoog.
+     De header blijft gewoon staan, want die heeft een eigen naam. */
+  ::view-transition {
+    background: var(--accent-color);
   }
 
-  /* Bij een andere pagina zakt de oude pagina weg en schuift de nieuwe
-     als een gordijn van onder omhoog. De header blijft staan (eigen naam). */
   ::view-transition-old(root) {
-    animation: page-out 450ms var(--ease-out) both;
+    animation: page-out 250ms ease-in both;
   }
 
   ::view-transition-new(root) {
-    animation: page-in 800ms var(--ease-out) 100ms both;
+    animation: page-in 500ms var(--ease-out) 50ms both;
+  }
+
+  /* De titel van de contactpagina. Met JavaScript krijgt de link waarop je klikte
+     dezelfde naam (zie main.jsx), dan vliegt die link naar deze titel toe. */
+  .contact h1 {
+    view-transition-name: contact-title;
+  }
+
+  ::view-transition-group(contact-title) {
+    animation-duration: 450ms;
+    animation-timing-function: var(--ease-out);
   }
 
   /* Het nieuwe thema groeit als een cirkel vanuit de themaknop. */
@@ -208,12 +227,16 @@ main > section {
       view-transition-name: none;
     }
 
+    &::view-transition {
+      background: none;
+    }
+
     &::view-transition-old(root) {
       animation: none;
     }
 
     &::view-transition-new(root) {
-      animation: theme-reveal 700ms var(--ease-out);
+      animation: theme-reveal 500ms var(--ease-out);
     }
   }
 
@@ -249,14 +272,14 @@ main > section {
     .site-footer > p:first-child a,
     .contact form > button:not(:disabled)
   ):is(:hover, :focus-visible)::after {
-    animation: arrow-loop 600ms var(--ease-out);
+    animation: arrow-loop 450ms var(--ease-out);
   }
 
   /* Extra laag met JavaScript (main.jsx): deze elementen trekken een beetje
      naar je muis toe. Zonder JavaScript blijven ze gewoon staan. */
   [data-magnetic] {
     translate: var(--magnet-x, 0) var(--magnet-y, 0);
-    transition: translate 400ms var(--ease-out);
+    transition: translate 200ms ease-out;
   }
 }
 
@@ -300,7 +323,6 @@ main > section {
   from {
     clip-path: inset(0 100% 0 0);
     translate: -0.25em 0;
-    letter-spacing: 0.04em;
   }
 }
 

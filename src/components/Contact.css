@@ -32,7 +32,7 @@
       transition:
         border-color 200ms,
         background-color 200ms,
-        translate 400ms var(--ease-out);
+        translate 200ms ease-out;
 
       &:is(:hover, :focus-visible) {
         border-color: var(--text-color);

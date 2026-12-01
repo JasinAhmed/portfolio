@@ -65,7 +65,7 @@
     transition:
       color 200ms,
       background-size 450ms var(--ease-out),
-      translate 400ms var(--ease-out);
+      translate 200ms ease-out;
 
     &::after {
       content: '→';
@@ -127,27 +127,27 @@
     /* Elk woord van mijn naam schuift apart van onder naar boven in beeld. */
     h1 span {
       display: inline-block;
-      animation: reveal-name 1s var(--ease-out) both;
+      animation: reveal-name 700ms var(--ease-out) both;
 
       & + span {
-        animation-delay: 120ms;
+        animation-delay: 70ms;
       }
     }
 
     h1 ~ * {
-      animation: fade-up 800ms var(--ease-out) 450ms both;
+      animation: fade-up 500ms var(--ease-out) 250ms both;
     }
 
     /* De lijn verschijnt van links naar rechts nadat de naam in beeld is. */
     svg {
-      animation: reveal-line 1.4s var(--ease-out) 700ms both;
+      animation: reveal-line 800ms var(--ease-out) 400ms both;
     }
 
     /* Extra laag met JavaScript: de woorden en de lijn bewegen elk een andere kant op
        met je muis mee. Zo krijgt de naam diepte. Zonder JavaScript is alles 0. */
     h1 span,
     svg {
-      transition: transform 700ms var(--ease-out);
+      transition: transform 300ms ease-out;
     }
 
     h1 span:first-child {

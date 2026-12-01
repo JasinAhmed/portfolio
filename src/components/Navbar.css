@@ -31,7 +31,7 @@
     transition:
       border-color 200ms,
       background-color 200ms,
-      translate 400ms var(--ease-out);
+      translate 200ms ease-out;
 
     &:is(:hover, :focus-visible) {
       border-color: var(--text-color);
@@ -163,7 +163,7 @@
       font-size: clamp(2.75rem, 14vw, 4.5rem);
       font-weight: 700;
       letter-spacing: -0.05em;
-      transition: padding 400ms var(--ease-out);
+      transition: transform 300ms var(--ease-out);
 
       &::before {
         align-self: start;
@@ -190,8 +190,8 @@
       }
 
       &:is(:hover, :focus-visible) {
-        padding-inline-start: 0.75rem;
         color: inherit;
+        transform: translateX(0.75rem);
 
         &::after {
           opacity: 1;
@@ -282,7 +282,7 @@
       }
 
       &:is(:hover, :focus-visible) {
-        padding: 0;
+        transform: none;
         color: var(--accent-color);
         text-decoration: none;
       }
@@ -307,9 +307,9 @@
     .site-header nav ul[popover] {
       clip-path: inset(0 0 100% 0);
       transition:
-        clip-path 600ms var(--ease-out),
-        display 600ms allow-discrete,
-        overlay 600ms allow-discrete;
+        clip-path 400ms var(--ease-out),
+        display 400ms allow-discrete,
+        overlay 400ms allow-discrete;
 
       &:popover-open {
         clip-path: inset(0);
@@ -320,27 +320,27 @@
 
         /* De links komen één voor één omhoog. */
         li {
-          animation: fade-up 700ms var(--ease-out) backwards;
+          animation: fade-up 400ms var(--ease-out) backwards;
         }
 
         li:nth-child(1) {
-          animation-delay: 150ms;
+          animation-delay: 80ms;
         }
 
         li:nth-child(2) {
-          animation-delay: 210ms;
+          animation-delay: 110ms;
         }
 
         li:nth-child(3) {
-          animation-delay: 270ms;
+          animation-delay: 140ms;
         }
 
         li:nth-child(4) {
-          animation-delay: 330ms;
+          animation-delay: 170ms;
         }
 
         li:nth-child(5) {
-          animation-delay: 390ms;
+          animation-delay: 200ms;
         }
       }
     }
