@@ -1,20 +1,19 @@
-// Ik importeer StrictMode voor extra controles tijdens het ontwikkelen.
 import { StrictMode } from 'react'
-
-// Ik importeer createRoot om React aan mijn HTML te koppelen.
-import { createRoot } from 'react-dom/client'
-
-// Ik laad de algemene styling van mijn portfolio.
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
-
-// Ik importeer App, waarin mijn componenten samenkomen.
 import App from './App.jsx'
 
-// Ik zoek de div met id="root" uit index.html.
-// Daarin laat ik React mijn App-component weergeven.
-createRoot(document.getElementById('root')).render(
-  // Ik gebruik StrictMode om mogelijke problemen eerder te ontdekken.
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App path={window.location.pathname} />
+  </StrictMode>
 )
+
+// Na de build staat de HTML er al: React maakt die alleen interactief.
+// Tijdens het ontwikkelen is #root nog leeg, dan rendert React alles zelf.
+if (root.firstElementChild) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

@@ -2,7 +2,6 @@
   font-family: 'General Sans';
   src: url('/fonts/GeneralSans-Regular.ttf') format('truetype');
   font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -10,7 +9,6 @@
   font-family: 'General Sans';
   src: url('/fonts/GeneralSans-Semibold.ttf') format('truetype');
   font-weight: 600;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -18,74 +16,274 @@
   font-family: 'General Sans';
   src: url('/fonts/GeneralSans-Bold.ttf') format('truetype');
   font-weight: 700;
-  font-style: normal;
   font-display: swap;
 }
 
 :root {
+  /* Fallback: browsers zonder light-dark() krijgen het lichte thema. */
+  --page-background: #f5f4ef;
+  --text-color: #171a17;
+  --muted-color: #5a615b;
+  --accent-color: #2e6b40;
+  --soft-background: #e8e7df;
+  --border-color: #cfcec4;
+
+  --font-body: 'General Sans', system-ui, sans-serif;
+  /* Systeemfonts: geen extra download nodig. */
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --max-width: 75rem;
+  /* Op brede schermen groeit de padding mee, zodat de inhoud gecentreerd blijft. */
+  --page-padding: max(var(--gutter), (100% - var(--max-width)) / 2);
+  --header-height: 4.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   color-scheme: light;
-
-  --page-background: #fafbf7;
-  --text-color: #24332a;
-  --muted-color: #6b776d;
-  --accent-color: #63865b;
-  --soft-background: #edf1e8;
-  --border-color: #dce3d7;
-
-  font-family: 'General Sans', Arial, sans-serif;
-  font-weight: 400;
+  scroll-padding-top: var(--header-height);
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
+/* Progressive enhancement: light-dark() is newly available (2024).
+   De site volgt het systeemthema, de knop in de header overschrijft het. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
 
-  --page-background: #17211b;
-  --text-color: #eef2e9;
-  --muted-color: #a7b3a3;
-  --accent-color: #a8c895;
-  --soft-background: #24332a;
-  --border-color: #3b493d;
+    --page-background: light-dark(#f5f4ef, #121513);
+    --text-color: light-dark(#171a17, #ecede7);
+    --muted-color: light-dark(#5a615b, #a0a8a1);
+    --accent-color: light-dark(#2e6b40, #8fcf9c);
+    --soft-background: light-dark(#e8e7df, #1c211d);
+    --border-color: light-dark(#cfcec4, #2f3630);
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+/* Het hidden-attribuut wint altijd, ook als een element een display krijgt. */
+[hidden] {
+  display: none !important;
 }
 
 body {
   margin: 0;
   background: var(--page-background);
   color: var(--text-color);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
-/* Formulierelementen gebruiken hetzelfde lettertype als de pagina. */
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  /* Newly available: zonder ondersteuning breekt de tekst gewoon normaal af. */
+  text-wrap: balance;
+}
+
+p {
+  /* Progressive enhancement: voorkomt losse woorden op de laatste regel. */
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    color: var(--accent-color);
+    text-decoration-thickness: 2px;
+  }
+}
+
 button,
 input,
-textarea,
-select {
-  font-family: inherit;
+textarea {
+  color: inherit;
+  font: inherit;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
+button {
+  cursor: pointer;
 }
 
-/* Ik gebruik op desktop meer van de beschikbare breedte. */
-@media (min-width: 768px) {
-  .navbar,
-  .hero,
-  .projects,
-  .about {
-    max-width: 1440px;
+/* Eén focusstijl voor alles wat je kunt selecteren. */
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--text-color);
+  translate: 0 -200%;
+
+  &,
+  &:hover {
+    color: var(--page-background);
   }
 
-  .hero {
-    padding-block: 32px 40px;
+  &:focus-visible {
+    translate: 0;
   }
 }
 
-/* Ik gebruik de gedownloade Bold-versie voor mijn naam en logo. */
-.hero .hero-name,
-.navbar-logo {
-  font-weight: 700;
+/* Kleine labels in monospace, zoals "Proof of concept" en "How I work". */
+.hero p:first-child,
+.projects h3 + p,
+.projects article::before,
+.about h3,
+.tech-stack small,
+.tech-stack li::before {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Alle secties delen dezelfde ruimte en kopstijl. */
+main > section {
+  padding: clamp(4rem, 10vw, 7rem) var(--page-padding);
+
+  & + section {
+    border-block-start: 1px solid var(--border-color);
+  }
+
+  > :is(h1, h2) {
+    margin: 0 0 2.5rem;
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Progressive enhancement: cross-document view transitions zijn nog niet baseline.
+     Browsers zonder ondersteuning laden de nieuwe pagina gewoon direct. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Bij een andere pagina zakt de oude pagina weg en schuift de nieuwe
+     als een gordijn van onder omhoog. De header blijft staan (eigen naam). */
+  ::view-transition-old(root) {
+    animation: page-out 450ms var(--ease-out) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 800ms var(--ease-out) 100ms both;
+  }
+
+  /* Het nieuwe thema groeit als een cirkel vanuit de themaknop. */
+  :root[data-transition='theme'] {
+    /* Bij het thema doet de header gewoon mee met de cirkel. */
+    .site-header {
+      view-transition-name: none;
+    }
+
+    &::view-transition-old(root) {
+      animation: none;
+    }
+
+    &::view-transition-new(root) {
+      animation: theme-reveal 700ms var(--ease-out);
+    }
+  }
+
+  /* Progressive enhancement: scroll-driven animations zijn nog niet baseline (Firefox mist ze).
+     Zonder ondersteuning staat alles meteen stil en zichtbaar op de pagina. */
+  @supports (animation-timeline: view()) {
+    /* Een leesbalk bovenin die meegroeit met het scrollen. */
+    body::before {
+      position: fixed;
+      z-index: 30;
+      inset: 0 0 auto;
+      block-size: 3px;
+      background: var(--accent-color);
+      content: '';
+      /* Op een pagina die niet scrolt blijft de balk leeg. */
+      scale: 0 1;
+      transform-origin: left;
+      animation: grow-progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    main > section > h2 {
+      animation: reveal-heading linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    scale: 0.95;
+    translate: 0 -2rem;
+  }
+}
+
+@keyframes page-in {
+  from {
+    clip-path: inset(100% 0 0);
+    translate: 0 4rem;
+  }
+
+  to {
+    clip-path: inset(0);
+    translate: 0;
+  }
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+
+  to {
+    clip-path: circle(150vmax at var(--theme-x) var(--theme-y));
+  }
+}
+
+@keyframes grow-progress {
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes reveal-heading {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -0.25em 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
 }

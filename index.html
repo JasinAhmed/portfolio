@@ -12,26 +12,22 @@
     />
 
     <title>Jasin Ahmed | Front-end developer</title>
+
+    <!-- Ik zet het opgeslagen thema voordat de pagina tekent, zo flitst er niets. -->
+    <!-- Zonder JavaScript volgt de site gewoon het thema van het systeem. -->
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('theme')
+        if (savedTheme) document.documentElement.dataset.theme = savedTheme
+      } catch {
+        // Opslag kan geblokkeerd zijn, dan volg ik het systeemthema.
+      }
+    </script>
   </head>
 
   <body>
-    <!-- Ik voeg dit toe zodat Netlify mijn contactformulier herkent. -->
-    <!-- De veldnamen zijn hetzelfde als in Contact.jsx. -->
-    <form
-      name="contact"
-      method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
-      hidden
-    >
-      <input type="hidden" name="form-name" value="contact" />
-      <input name="bot-field" />
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <textarea name="message"></textarea>
-    </form>
-
-    <div id="root"></div>
+    <!-- Bij de build vervangt prerender.js deze comment door echte HTML. -->
+    <div id="root"><!--app--></div>
 
     <script type="module" src="/src/main.jsx"></script>
   </body>

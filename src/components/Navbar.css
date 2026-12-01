@@ -1,352 +1,190 @@
-/* Ik laat de links soepel naar de secties scrollen. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 .site-header {
-  padding-inline: 20px;
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--header-height);
+  padding-inline: var(--page-padding);
+  border-block-end: 1px solid transparent;
   background: var(--page-background);
-  color: var(--text-color);
+  view-transition-name: site-header;
 
-  & a:focus-visible,
-  & button:focus-visible {
-    outline: 2px solid var(--accent-color);
-    outline-offset: 5px;
+  nav {
+    margin-inline-end: auto;
   }
 
-  @media (min-width: 768px) {
-    padding-inline: 40px;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: header-enter 600ms ease-out both;
-  }
-}
-
-.navbar {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  max-width: 1200px;
-  min-height: 80px;
-  margin-inline: auto;
-  border-bottom: 1px solid var(--border-color);
-
-  @media (min-width: 768px) {
-    grid-template-columns: 1fr auto auto;
-    column-gap: 24px;
-    min-height: 88px;
-  }
-}
-
-.navbar-logo {
-  width: fit-content;
-  color: inherit;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  text-decoration: none;
-
-  & span {
-    display: inline-block;
-    color: var(--accent-color);
-    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1.5);
-  }
-
-  &:is(:hover, :focus-visible) span {
-    transform: translateY(-5px);
-  }
-}
-
-.navbar-actions {
-  display: flex;
-  justify-self: end;
-  align-items: center;
-  gap: 12px;
-
-  @media (min-width: 768px) {
-    grid-column: 3;
-    grid-row: 1;
-  }
-}
-
-.theme-toggle,
-.menu-toggle {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition:
-    background-color 200ms ease,
-    border-color 200ms ease;
-
-  &:is(:hover, :focus-visible) {
-    border-color: var(--accent-color);
-    background: var(--soft-background);
-  }
-}
-
-.theme-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  font-size: 20px;
-  line-height: 1;
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  &.is-dark {
-    transform: rotate(180deg);
-  }
-}
-
-.menu-toggle {
-  &.is-open .menu-icon span {
-    top: 7px;
-
-    &:first-child {
-      transform: rotate(45deg);
-    }
-
-    &:last-child {
-      transform: rotate(-45deg);
-    }
-  }
-
-  @media (min-width: 768px) {
-    display: none;
-  }
-}
-
-.menu-icon {
-  position: relative;
-  display: block;
-  width: 18px;
-  height: 14px;
-
-  & span {
-    position: absolute;
-    left: 0;
-    width: 18px;
-    height: 1px;
-    background: currentColor;
-    transition:
-      top 300ms ease,
-      transform 300ms ease;
-
-    &:first-child {
-      top: 4px;
-    }
-
-    &:last-child {
-      top: 10px;
-    }
-  }
-}
-
-/* Op mobiel klapt mijn menu open. */
-.navbar-menu {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    grid-template-rows 400ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 250ms ease,
-    visibility 0s 400ms;
-
-  &.is-open {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    opacity: 1;
-    transition-delay: 0s;
-
-    & li {
-      opacity: 1;
-      transform: translateY(0);
-      transition-duration: 350ms;
-
-      &:nth-child(1) {
-        transition-delay: 80ms;
-      }
-
-      &:nth-child(2) {
-        transition-delay: 130ms;
-      }
-
-      &:nth-child(3) {
-        transition-delay: 180ms;
-      }
-    }
-  }
-
-  @media (min-width: 768px) {
-    grid-column: 2;
-    grid-row: 1;
-    display: block;
-    visibility: visible;
-    opacity: 1;
-  }
-}
-
-.navbar-menu-inner {
-  min-height: 0;
-  overflow: hidden;
-
-  @media (min-width: 768px) {
-    overflow: visible;
-  }
-}
-
-.navbar-links {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-  padding: 16px 0 24px;
-  list-style: none;
-
-  & li {
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 200ms ease,
-      transform 200ms ease;
-  }
-
-  & a {
-    display: flex;
+  nav button,
+  > button {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-    min-height: 58px;
-    padding: 8px 12px;
-    border-radius: 6px;
-    color: inherit;
-    font-size: 26px;
+    gap: 0.625rem;
+    min-block-size: 2.75rem;
+    padding: 0 0.875rem;
+    white-space: nowrap;
+    border: 1px solid var(--border-color);
+    border-radius: 100vmax;
+    background: transparent;
+    font-size: 0.875rem;
     font-weight: 600;
-    letter-spacing: -1px;
-    text-decoration: none;
-    transition:
-      color 200ms ease,
-      background-color 200ms ease;
+    transition: border-color 200ms, background-color 200ms;
 
     &:is(:hover, :focus-visible) {
+      border-color: var(--text-color);
       background: var(--soft-background);
-      color: var(--accent-color);
-    }
-
-    &:is(:hover, :focus-visible) .link-arrow {
-      transform: translate(3px, -3px);
     }
   }
 
-  /* Vanaf 768px staan de links naast elkaar. */
-  @media (min-width: 768px) {
-    flex-direction: row;
-    gap: 24px;
-    padding: 0;
+  /* Twee streepjes die samenvallen als het menu open is. */
+  nav button::after {
+    block-size: 0.5rem;
+    inline-size: 1rem;
+    border-block: 2px solid currentColor;
+    content: '';
+    transition: block-size 300ms var(--ease-out);
+  }
 
-    & li {
-      opacity: 1;
-      transform: none;
+  &:has(:popover-open) nav button::after {
+    block-size: 2px;
+  }
+
+  nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Op mobiel is het menu een paneel onder de header. */
+  nav ul[popover] {
+    inset: var(--header-height) 0 auto;
+    inline-size: auto;
+    margin: 0;
+    padding: 0.5rem var(--gutter) 2rem;
+    border: 0;
+    border-block-end: 1px solid var(--border-color);
+    background: var(--page-background);
+    color: var(--text-color);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 3.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+
+    &[aria-current] {
+      color: var(--accent-color);
+    }
+  }
+
+  @media (min-width: 48em) {
+    nav button {
+      display: none;
     }
 
-    & a {
+    /* Vanaf tablet is het menu een gewone rij links. */
+    nav ul,
+    nav ul[popover] {
+      position: static;
+      display: flex;
+      gap: 2rem;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    nav a {
       position: relative;
-      gap: 5px;
-      min-height: 44px;
-      padding: 8px 0;
-      border-radius: 0;
-      font-size: 13px;
-      font-weight: 400;
+      min-block-size: 2.75rem;
+      font-size: 0.9375rem;
       letter-spacing: normal;
 
       &::after {
         position: absolute;
-        right: 0;
-        bottom: 5px;
-        left: 0;
-        height: 1px;
-        background: var(--accent-color);
+        inset: auto 0 0.5rem;
+        block-size: 1px;
+        background: currentColor;
         content: '';
-        transform: scaleX(0);
+        scale: 0 1;
+        transform-origin: right;
+        transition: scale 300ms var(--ease-out);
+      }
+
+      &:is(:hover, :focus-visible, [aria-current])::after {
+        scale: 1;
         transform-origin: left;
-        transition: transform 250ms ease;
       }
 
-      &:is(:hover, :focus-visible) {
-        background: transparent;
-      }
-
-      &:is(:hover, :focus-visible)::after {
-        transform: scaleX(1);
+      &:hover {
+        text-decoration: none;
       }
     }
+  }
+}
 
-    & li:last-child .link-arrow {
-      display: inline-block;
+/* Progressive enhancement: zonder popover-ondersteuning laat ik de links gewoon zien. */
+@supports not selector(:popover-open) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-header nav button {
+    display: none;
+  }
+
+  .site-header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Progressive enhancement: @starting-style en allow-discrete zijn newly available (2024).
+     Zonder ondersteuning gaat het menu gewoon direct open. */
+  @supports selector(:popover-open) {
+    .site-header nav ul:popover-open {
+      transition:
+        opacity 250ms,
+        translate 400ms var(--ease-out),
+        display 400ms allow-discrete,
+        overlay 400ms allow-discrete;
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 -1rem;
+      }
+
+      li {
+        animation: fade-up 500ms var(--ease-out) backwards;
+      }
+
+      li:nth-child(2) {
+        animation-delay: 60ms;
+      }
+
+      li:nth-child(3) {
+        animation-delay: 120ms;
+      }
+    }
+  }
+
+  /* Progressive enhancement: de header krijgt pas een lijn als je gaat scrollen. */
+  @supports (animation-timeline: scroll()) {
+    .site-header {
+      animation: show-header-border linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 6rem;
     }
   }
 }
 
-.link-number {
-  color: var(--muted-color);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: normal;
-
-  @media (min-width: 768px) {
-    display: none;
-  }
-}
-
-.link-arrow {
-  margin-left: auto;
-  color: var(--accent-color);
-  font-size: 22px;
-  transition: transform 250ms ease;
-
-  @media (min-width: 768px) {
-    display: none;
-    font-size: 14px;
-  }
-}
-
-@keyframes header-enter {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-
+@keyframes show-header-border {
   to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Ik respecteer de voorkeur voor minder beweging. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .site-header,
-  .site-header *,
-  .site-header *::before,
-  .site-header *::after {
-    animation: none;
-    transition: none;
+    border-color: var(--border-color);
   }
 }

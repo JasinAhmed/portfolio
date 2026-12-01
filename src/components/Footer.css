@@ -1,0 +1,120 @@
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  padding: clamp(4rem, 10vw, 7rem) var(--page-padding) 2rem;
+  border-block-start: 1px solid var(--border-color);
+
+  p {
+    margin: 0;
+  }
+
+  > p:first-child {
+    flex-basis: 100%;
+    margin-block-end: clamp(2rem, 6vw, 5rem);
+    color: var(--muted-color);
+
+    a {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.15em;
+      color: var(--text-color);
+      font-size: clamp(3rem, 12vw, 9rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-decoration: none;
+
+      &::after {
+        color: var(--accent-color);
+        content: '→';
+        /* Progressive enhancement: schermlezers slaan de pijl over. */
+        content: '→' / '';
+        transition: translate 400ms var(--ease-out);
+      }
+
+      &:is(:hover, :focus-visible) {
+        color: var(--accent-color);
+
+        &::after {
+          translate: 0.2em 0;
+        }
+      }
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* GitHub, LinkedIn en e-mail als knoppen met een icoon. */
+  ul a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-block-size: 3rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 100vmax;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color 250ms,
+      background-color 250ms,
+      border-color 250ms;
+
+    svg {
+      fill: currentColor;
+      transition: rotate 400ms var(--ease-out), scale 400ms var(--ease-out);
+    }
+
+    &:is(:hover, :focus-visible) {
+      border-color: var(--text-color);
+      background: var(--text-color);
+      color: var(--page-background);
+
+      svg {
+        rotate: -10deg;
+        scale: 1.15;
+      }
+    }
+  }
+
+  p:last-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    color: var(--muted-color);
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Progressive enhancement: de grote link groeit in beeld als je naar beneden scrolt. */
+    @supports (animation-timeline: view()) {
+      > p:first-child a {
+        transform-origin: left bottom;
+        animation: grow-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+  }
+}
+
+@keyframes grow-in {
+  from {
+    opacity: 0.3;
+    scale: 0.85;
+  }
+}

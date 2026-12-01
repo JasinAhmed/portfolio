@@ -1,0 +1,76 @@
+.tech-stack {
+  ol {
+    display: grid;
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tool;
+  }
+
+  /* Elke tool is een rij: nummer, grote naam en een klein label. */
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding-block: 1.25rem;
+    border-block-end: 1px solid var(--border-color);
+    counter-increment: tool;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    transition:
+      color 250ms,
+      padding 400ms var(--ease-out);
+
+    &:first-child {
+      border-block-start: 1px solid var(--border-color);
+    }
+
+    &::before {
+      min-inline-size: 2rem;
+      color: var(--accent-color);
+      content: counter(tool, decimal-leading-zero);
+      font-size: 0.75rem;
+    }
+
+    small {
+      color: var(--muted-color);
+      font-size: 0.75rem;
+      transition: color 250ms;
+    }
+
+    /* De tools zijn geen links, dus alleen een rustig hover-effect. */
+    &:hover {
+      padding-inline-start: 0.75rem;
+      color: var(--accent-color);
+
+      small {
+        color: var(--text-color);
+      }
+    }
+  }
+
+  @media (min-width: 48em) {
+    ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li:nth-child(2) {
+      border-block-start: 1px solid var(--border-color);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Progressive enhancement: de rijen schuiven in beeld tijdens het scrollen. */
+    @supports (animation-timeline: view()) {
+      li {
+        animation: fade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}

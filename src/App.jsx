@@ -1,28 +1,37 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Projects from './components/Projects'
+import TechStack from './components/TechStack'
 import About from './components/About'
 import Contact from './components/Contact'
-import './App.css'
+import Footer from './components/Footer'
 
-export default function App() {
-  const isContactPage = window.location.pathname.replace(/\/$/, '') === '/contact'
+const pages = {
+  '/contact': <Contact />,
+}
+
+export default function App({ path }) {
+  // Ik haal een eventuele slash aan het eind weg: /contact/ wordt /contact.
+  const page = path.replace(/(.)\/$/, '$1')
 
   return (
     <>
-      <Navbar />
+      <a className="skip-link" href="#main">Skip to content</a>
 
-      <main>
-        {isContactPage ? (
-          <Contact />
-        ) : (
+      <Navbar page={page} />
+
+      <main id="main">
+        {pages[page] ?? (
           <>
             <Hero />
             <Projects />
+            <TechStack />
             <About />
           </>
         )}
       </main>
+
+      <Footer page={page} />
     </>
   )
 }
