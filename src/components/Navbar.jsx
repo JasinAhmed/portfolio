@@ -99,7 +99,7 @@ export default function Navbar({ page }) {
   return (
     <header className="site-header">
       <nav>
-        <button type="button" popoverTarget="site-menu">Menu</button>
+        <button type="button" popoverTarget="site-menu" data-magnetic>Menu</button>
 
         <ul id="site-menu" popover="auto">
           {links.map((link) => (
@@ -113,7 +113,7 @@ export default function Navbar({ page }) {
       </nav>
 
       {canToggleTheme && (
-        <button type="button" onClick={toggleTheme}>
+        <button type="button" onClick={toggleTheme} data-magnetic>
           {theme === 'dark' ? 'Light' : 'Dark'} mode
         </button>
       )}

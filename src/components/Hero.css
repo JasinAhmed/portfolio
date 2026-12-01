@@ -34,6 +34,8 @@
   svg {
     position: absolute;
     inset: auto 0 -0.3em;
+    /* Een svg rekt niet vanzelf mee, dus ik geef hem de volle breedte van de naam. */
+    inline-size: 100%;
     block-size: 0.35em;
     fill: none;
     stroke: var(--accent-color);
@@ -62,31 +64,33 @@
     text-decoration: none;
     transition:
       color 200ms,
-      background-size 450ms var(--ease-out);
+      background-size 450ms var(--ease-out),
+      translate 400ms var(--ease-out);
 
     &::after {
       content: '→';
       /* Progressive enhancement: schermlezers slaan de pijl over. */
       content: '→' / '';
-      transition: translate 300ms var(--ease-out);
     }
 
     &:is(:hover, :focus-visible) {
       background-position: right bottom;
       background-size: 0 2px;
       color: var(--accent-color);
-
-      &::after {
-        translate: 0.25rem 0;
-      }
     }
   }
 
   @media (min-width: 64em) {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
+    align-content: center;
     align-items: end;
     column-gap: 4rem;
+    /* Op desktop vult de hero het scherm. svh is newly available (2023);
+       browsers zonder ondersteuning negeren de tweede regel en gebruiken vh. */
+    min-block-size: calc(100vh - var(--header-height));
+    min-block-size: calc(100svh - var(--header-height));
 
     p:first-child,
     h1 {
@@ -96,6 +100,23 @@
     h1 + p {
       margin: 0;
     }
+
+    /* Een klein hintje onderaan dat je verder kunt scrollen. Decoratief. */
+    &::after {
+      position: absolute;
+      inset-block-end: 1.5rem;
+      inset-inline-start: 50%;
+      padding-block-end: 3rem;
+      background: linear-gradient(currentColor 0 0) center 1.75rem / 1px 2.5rem no-repeat;
+      color: var(--muted-color);
+      content: 'Scroll';
+      content: 'Scroll' / '';
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      translate: -50% 0;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -103,29 +124,64 @@
       animation: pulse 2.4s ease-in-out infinite;
     }
 
-    /* De naam schuift bij het laden van onder naar boven in beeld. */
-    h1 {
+    /* Elk woord van mijn naam schuift apart van onder naar boven in beeld. */
+    h1 span {
+      display: inline-block;
       animation: reveal-name 1s var(--ease-out) both;
+
+      & + span {
+        animation-delay: 120ms;
+      }
     }
 
     h1 ~ * {
-      animation: fade-up 800ms var(--ease-out) 350ms both;
+      animation: fade-up 800ms var(--ease-out) 450ms both;
     }
 
-    /* De lijn tekent zichzelf nadat de naam in beeld is. */
+    /* De lijn verschijnt van links naar rechts nadat de naam in beeld is. */
     svg {
-      stroke-dasharray: 1;
-      animation: draw-line 1.4s var(--ease-out) 600ms both;
+      animation: reveal-line 1.4s var(--ease-out) 700ms both;
     }
 
-    /* Progressive enhancement: de naam krimpt en vervaagt als je weg scrolt. */
+    /* Extra laag met JavaScript: de woorden en de lijn bewegen elk een andere kant op
+       met je muis mee. Zo krijgt de naam diepte. Zonder JavaScript is alles 0. */
+    h1 span,
+    svg {
+      transition: transform 700ms var(--ease-out);
+    }
+
+    h1 span:first-child {
+      transform: translate(calc(var(--pointer-x, 0) * -10px), calc(var(--pointer-y, 0) * -6px));
+    }
+
+    h1 span + span {
+      transform: translate(calc(var(--pointer-x, 0) * 10px), calc(var(--pointer-y, 0) * 6px));
+    }
+
+    svg {
+      transform: translate(calc(var(--pointer-x, 0) * 24px), calc(var(--pointer-y, 0) * 10px));
+    }
+
+    /* De lijn van het scroll-hintje groeit steeds opnieuw naar beneden. */
+    &::after {
+      animation: scroll-hint 1.6s ease-in-out infinite alternate;
+    }
+
+    /* Progressive enhancement: de naam krimpt en vervaagt als je weg scrolt,
+       en het scroll-hintje verdwijnt zodra je begint. */
     @supports (animation-timeline: scroll()) {
       h1 {
+        animation: shrink-name linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+      }
+
+      &::after {
         animation:
-          reveal-name 1s var(--ease-out) both,
-          shrink-name linear both;
+          scroll-hint 1.6s ease-in-out infinite alternate,
+          fade-out linear both;
         animation-timeline: auto, scroll(root);
-        animation-range: normal, 0 70vh;
+        animation-range: normal, 0 15vh;
       }
     }
   }
@@ -138,6 +194,29 @@
   }
 }
 
+@keyframes scroll-hint {
+  from {
+    background-size: 1px 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-line {
+  from {
+    clip-path: inset(-50% 100% -50% 0);
+  }
+
+  to {
+    clip-path: inset(-50% 0 -50% 0);
+  }
+}
+
+/* Gebruikt door het vinkje op de contactpagina. */
 @keyframes draw-line {
   from {
     stroke-dashoffset: 1;

@@ -45,7 +45,15 @@
     }
   }
 
+  /* Ga je over een project, dan worden de andere projecten zachter. */
+  @media (hover: hover) {
+    ol:has(> li:hover) > li:not(:hover) article {
+      opacity: 0.4;
+    }
+  }
+
   article {
+    transition: opacity 350ms;
     display: grid;
     grid-template-columns: 2.5rem minmax(0, 1fr);
     column-gap: 1rem;
@@ -105,11 +113,9 @@
       content: '↗';
       /* Progressive enhancement: schermlezers slaan de pijl over. */
       content: '↗' / '';
-      transition: translate 300ms var(--ease-out);
-    }
-
-    &:is(:hover, :focus-visible)::after {
-      translate: 0.15em -0.15em;
+      /* De pijl vliegt schuin weg en komt terug (zie arrow-loop in index.css). */
+      --arrow-x: 0.8em;
+      --arrow-y: -0.8em;
     }
   }
 
@@ -142,6 +148,24 @@
         animation-timeline: view();
         animation-range: entry 0% entry 90%;
       }
+
+      /* De titel schuift iets langer door dan de rij, dat geeft diepte. */
+      h3 {
+        animation: slide-title linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
     }
+  }
+}
+
+/* Ik gebruik transform, zodat het hover-effect met translate gewoon blijft werken. */
+@keyframes slide-title {
+  from {
+    transform: translateX(-2rem);
+  }
+
+  to {
+    transform: none;
   }
 }

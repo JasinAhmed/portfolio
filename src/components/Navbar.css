@@ -28,7 +28,10 @@
     background: transparent;
     font-size: 0.875rem;
     font-weight: 600;
-    transition: border-color 200ms, background-color 200ms;
+    transition:
+      border-color 200ms,
+      background-color 200ms,
+      translate 400ms var(--ease-out);
 
     &:is(:hover, :focus-visible) {
       border-color: var(--text-color);
@@ -36,17 +39,47 @@
     }
   }
 
-  /* Twee streepjes die samenvallen als het menu open is. */
-  nav button::after {
-    block-size: 0.5rem;
-    inline-size: 1rem;
-    border-block: 2px solid currentColor;
-    content: '';
-    transition: block-size 300ms var(--ease-out);
+  /* Twee streepjes die een kruisje worden als het menu open is. */
+  nav button {
+    position: relative;
+    padding-inline-end: 2.5rem;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset-block-start: calc(50% - 1px);
+      inset-inline-end: 0.875rem;
+      block-size: 2px;
+      inline-size: 1rem;
+      background: currentColor;
+      content: '';
+      transition:
+        translate 300ms var(--ease-out),
+        rotate 300ms var(--ease-out);
+    }
+
+    &::before {
+      translate: 0 -3px;
+    }
+
+    &::after {
+      translate: 0 3px;
+    }
   }
 
-  &:has(:popover-open) nav button::after {
-    block-size: 2px;
+  &:has(:popover-open) nav button {
+    &::before,
+    &::after {
+      translate: 0;
+    }
+
+    &::before {
+      rotate: 45deg;
+    }
+
+    &::after {
+      rotate: -45deg;
+    }
   }
 
   nav ul {
@@ -55,78 +88,21 @@
     list-style: none;
   }
 
-  /* Op mobiel is het menu een paneel onder de header. */
-  nav ul[popover] {
-    inset: var(--header-height) 0 auto;
-    inline-size: auto;
-    margin: 0;
-    padding: 0.5rem var(--gutter) 2rem;
-    border: 0;
-    border-block-end: 1px solid var(--border-color);
-    background: var(--page-background);
-    color: var(--text-color);
-  }
-
   nav a {
     display: flex;
     align-items: center;
-    min-block-size: 3.5rem;
-    font-size: 2rem;
+    min-block-size: 2.75rem;
     font-weight: 600;
-    letter-spacing: -0.03em;
     text-decoration: none;
 
     &[aria-current] {
       color: var(--accent-color);
     }
   }
-
-  @media (min-width: 48em) {
-    nav button {
-      display: none;
-    }
-
-    /* Vanaf tablet is het menu een gewone rij links. */
-    nav ul,
-    nav ul[popover] {
-      position: static;
-      display: flex;
-      gap: 2rem;
-      padding: 0;
-      border: 0;
-      background: none;
-    }
-
-    nav a {
-      position: relative;
-      min-block-size: 2.75rem;
-      font-size: 0.9375rem;
-      letter-spacing: normal;
-
-      &::after {
-        position: absolute;
-        inset: auto 0 0.5rem;
-        block-size: 1px;
-        background: currentColor;
-        content: '';
-        scale: 0 1;
-        transform-origin: right;
-        transition: scale 300ms var(--ease-out);
-      }
-
-      &:is(:hover, :focus-visible, [aria-current])::after {
-        scale: 1;
-        transform-origin: left;
-      }
-
-      &:hover {
-        text-decoration: none;
-      }
-    }
-  }
 }
 
-/* Progressive enhancement: zonder popover-ondersteuning laat ik de links gewoon zien. */
+/* Progressive enhancement: zonder popover-ondersteuning laat ik de links
+   gewoon als een rij in de header zien. */
 @supports not selector(:popover-open) {
   .site-header {
     flex-wrap: wrap;
@@ -143,32 +119,237 @@
   }
 }
 
+/* Het mobiele menu: een paneel over het hele scherm onder de header,
+   in omgekeerde kleuren, met grote genummerde links onderin (bij je duim). */
+@supports selector(:popover-open) {
+  .site-header nav ul[popover] {
+    inset: var(--header-height) 0 0;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 2rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom));
+    border: 0;
+    background: var(--text-color);
+    color: var(--page-background);
+    counter-reset: menu-link;
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+    }
+
+    /* Een klein regeltje onderaan. Decoratief, schermlezers slaan het over. */
+    &::after {
+      margin-block-start: 2rem;
+      opacity: 0.65;
+      content: 'Open to internships';
+      content: 'Open to internships' / '';
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    li {
+      border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      counter-increment: menu-link;
+    }
+
+    a {
+      gap: 1rem;
+      min-block-size: 5rem;
+      color: inherit;
+      font-size: clamp(2.75rem, 14vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      transition: padding 400ms var(--ease-out);
+
+      &::before {
+        align-self: start;
+        padding-block-start: 1.25rem;
+        opacity: 0.65;
+        content: counter(menu-link, decimal-leading-zero);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      &::after {
+        margin-inline-start: auto;
+        opacity: 0;
+        content: '→';
+        /* Progressive enhancement: schermlezers slaan de pijl over. */
+        content: '→' / '';
+        font-size: 2rem;
+        translate: -1rem 0;
+        transition:
+          opacity 300ms,
+          translate 400ms var(--ease-out);
+      }
+
+      &:is(:hover, :focus-visible) {
+        padding-inline-start: 0.75rem;
+        color: inherit;
+
+        &::after {
+          opacity: 1;
+          translate: 0;
+        }
+      }
+
+      /* De pagina waar je bent krijgt een stip. */
+      &[aria-current] {
+        color: inherit;
+
+        &::after {
+          opacity: 1;
+          content: '●';
+          content: '●' / '';
+          font-size: 1rem;
+          translate: 0;
+        }
+      }
+
+      /* De groene focuslijn heeft te weinig contrast op dit paneel. */
+      &:focus-visible {
+        outline-color: currentColor;
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+
+/* Vanaf tablet is het menu een gewone rij links in de header. */
+@media (min-width: 48em) {
+  .site-header {
+    nav button {
+      display: none;
+    }
+
+    nav ul,
+    nav ul[popover] {
+      position: static;
+      display: flex;
+      gap: 2rem;
+      padding: 0;
+      background: none;
+      color: inherit;
+
+      &::after {
+        content: none;
+      }
+    }
+
+    nav li,
+    nav ul[popover] li {
+      border: 0;
+    }
+
+    nav a,
+    nav ul[popover] a {
+      position: relative;
+      min-block-size: 2.75rem;
+      padding: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: normal;
+
+      &::before {
+        content: none;
+      }
+
+      /* Een lijn die onder de link door schuift. */
+      &::after {
+        position: absolute;
+        inset: auto 0 0.5rem;
+        block-size: 1px;
+        margin: 0;
+        opacity: 1;
+        background: currentColor;
+        content: '';
+        scale: 0 1;
+        translate: none;
+        transform-origin: right;
+        transition: scale 300ms var(--ease-out);
+      }
+
+      &:is(:hover, :focus-visible, [aria-current])::after {
+        content: '';
+        scale: 1;
+        transform-origin: left;
+      }
+
+      &:is(:hover, :focus-visible) {
+        padding: 0;
+        color: var(--accent-color);
+        text-decoration: none;
+      }
+
+      &[aria-current] {
+        color: var(--accent-color);
+      }
+
+      &:focus-visible {
+        outline-color: var(--accent-color);
+        outline-offset: 4px;
+      }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Progressive enhancement: @starting-style en allow-discrete zijn newly available (2024).
-     Zonder ondersteuning gaat het menu gewoon direct open. */
+     Het paneel rolt als een gordijn naar beneden en weer omhoog.
+     Zonder ondersteuning gaat het menu gewoon direct open en dicht. */
   @supports selector(:popover-open) {
-    .site-header nav ul:popover-open {
+    .site-header nav ul[popover] {
+      clip-path: inset(0 0 100% 0);
       transition:
-        opacity 250ms,
-        translate 400ms var(--ease-out),
-        display 400ms allow-discrete,
-        overlay 400ms allow-discrete;
+        clip-path 600ms var(--ease-out),
+        display 600ms allow-discrete,
+        overlay 600ms allow-discrete;
 
-      @starting-style {
-        opacity: 0;
-        translate: 0 -1rem;
+      &:popover-open {
+        clip-path: inset(0);
+
+        @starting-style {
+          clip-path: inset(0 0 100% 0);
+        }
+
+        /* De links komen één voor één omhoog. */
+        li {
+          animation: fade-up 700ms var(--ease-out) backwards;
+        }
+
+        li:nth-child(1) {
+          animation-delay: 150ms;
+        }
+
+        li:nth-child(2) {
+          animation-delay: 210ms;
+        }
+
+        li:nth-child(3) {
+          animation-delay: 270ms;
+        }
+
+        li:nth-child(4) {
+          animation-delay: 330ms;
+        }
+
+        li:nth-child(5) {
+          animation-delay: 390ms;
+        }
       }
+    }
 
-      li {
-        animation: fade-up 500ms var(--ease-out) backwards;
-      }
-
-      li:nth-child(2) {
-        animation-delay: 60ms;
-      }
-
-      li:nth-child(3) {
-        animation-delay: 120ms;
+    /* Op desktop is het geen paneel, dus ook geen gordijn. */
+    @media (min-width: 48em) {
+      .site-header nav ul[popover] {
+        clip-path: none;
+        transition: none;
       }
     }
   }

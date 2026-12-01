@@ -121,6 +121,11 @@ button {
   cursor: pointer;
 }
 
+::selection {
+  background: var(--accent-color);
+  color: var(--page-background);
+}
+
 /* Eén focusstijl voor alles wat je kunt selecteren. */
 :focus-visible {
   outline: 2px solid var(--accent-color);
@@ -236,6 +241,23 @@ main > section {
       animation-range: entry 10% cover 30%;
     }
   }
+
+  /* Alle pijltjes doen bij hover hetzelfde rondje. */
+  :is(
+    .hero a,
+    .projects ul a,
+    .site-footer > p:first-child a,
+    .contact form > button:not(:disabled)
+  ):is(:hover, :focus-visible)::after {
+    animation: arrow-loop 600ms var(--ease-out);
+  }
+
+  /* Extra laag met JavaScript (main.jsx): deze elementen trekken een beetje
+     naar je muis toe. Zonder JavaScript blijven ze gewoon staan. */
+  [data-magnetic] {
+    translate: var(--magnet-x, 0) var(--magnet-y, 0);
+    transition: translate 400ms var(--ease-out);
+  }
 }
 
 @keyframes page-out {
@@ -278,6 +300,27 @@ main > section {
   from {
     clip-path: inset(0 100% 0 0);
     translate: -0.25em 0;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* De pijl vliegt weg en komt van de andere kant terug.
+   Elke pijl kan zijn eigen richting kiezen met --arrow-x en --arrow-y. */
+@keyframes arrow-loop {
+  45% {
+    opacity: 0;
+    translate: var(--arrow-x, 1em) var(--arrow-y, 0);
+  }
+
+  46% {
+    opacity: 0;
+    translate: calc(var(--arrow-x, 1em) * -1) calc(var(--arrow-y, 0em) * -1);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
   }
 }
 

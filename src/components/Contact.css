@@ -29,7 +29,10 @@
       background: transparent;
       font-size: 0.875rem;
       font-weight: 600;
-      transition: border-color 200ms, background-color 200ms;
+      transition:
+        border-color 200ms,
+        background-color 200ms,
+        translate 400ms var(--ease-out);
 
       &:is(:hover, :focus-visible) {
         border-color: var(--text-color);
@@ -142,7 +145,6 @@
       content: '→';
       /* Progressive enhancement: schermlezers slaan de pijl over. */
       content: '→' / '';
-      transition: translate 400ms var(--ease-out);
     }
 
     &:is(:hover, :focus-visible):not(:disabled) {
@@ -150,10 +152,6 @@
 
       &::before {
         scale: 1;
-      }
-
-      &::after {
-        translate: 0.5rem 0;
       }
     }
 

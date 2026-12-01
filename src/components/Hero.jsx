@@ -1,12 +1,24 @@
 import './Hero.css'
 
+// Extra laag: de naam beweegt een paar pixels mee met je muis.
+// Ik geef alleen een getal tussen -1 en 1 door, de CSS doet de rest.
+function movePointer(event) {
+  if (event.pointerType !== 'mouse') return
+
+  const hero = event.currentTarget
+  const box = hero.getBoundingClientRect()
+
+  hero.style.setProperty('--pointer-x', ((event.clientX - box.left) / box.width) * 2 - 1)
+  hero.style.setProperty('--pointer-y', ((event.clientY - box.top) / box.height) * 2 - 1)
+}
+
 export default function Hero() {
   return (
-    <section className="hero" id="top">
+    <section className="hero" id="top" onPointerMove={movePointer}>
       <p>Front-end developer · Open to internships</p>
 
       <h1>
-        Jasin Ahmed
+        <span>Jasin</span> <span>Ahmed</span>
         {/* Een getekende lijn onder mijn naam. Decoratief: zonder titel slaan schermlezers hem over. */}
         <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
           <path
@@ -22,7 +34,7 @@ export default function Hero() {
         internship where I can work with a team and learn new things.
       </p>
 
-      <a href="/contact">Send me a message</a>
+      <a href="/contact" data-magnetic>Send me a message</a>
     </section>
   )
 }

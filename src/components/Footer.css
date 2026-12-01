@@ -19,6 +19,7 @@
     a {
       display: flex;
       flex-wrap: wrap;
+      inline-size: fit-content;
       align-items: baseline;
       gap: 0 0.15em;
       color: var(--text-color);
@@ -33,15 +34,10 @@
         content: '→';
         /* Progressive enhancement: schermlezers slaan de pijl over. */
         content: '→' / '';
-        transition: translate 400ms var(--ease-out);
       }
 
       &:is(:hover, :focus-visible) {
         color: var(--accent-color);
-
-        &::after {
-          translate: 0.2em 0;
-        }
       }
     }
   }
@@ -69,7 +65,9 @@
     transition:
       color 250ms,
       background-color 250ms,
-      border-color 250ms;
+      border-color 250ms,
+      opacity 250ms,
+      translate 400ms var(--ease-out);
 
     svg {
       fill: currentColor;
@@ -85,6 +83,13 @@
         rotate: -10deg;
         scale: 1.15;
       }
+    }
+  }
+
+  /* Ga je over een van de knoppen, dan worden de andere zachter. */
+  @media (hover: hover) {
+    ul:has(a:hover) a:not(:hover) {
+      opacity: 0.45;
     }
   }
 

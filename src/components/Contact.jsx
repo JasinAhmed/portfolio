@@ -89,7 +89,7 @@ export default function Contact() {
         {/* Kopiëren kan alleen met JavaScript, dus de knop komt er pas dan bij. */}
         {hasJs && 'clipboard' in navigator && (
           <>
-            <button type="button" onClick={copyEmail}>Copy</button>
+            <button type="button" onClick={copyEmail} data-magnetic>Copy</button>
             <output>{isCopied && 'Copied to clipboard'}</output>
           </>
         )}

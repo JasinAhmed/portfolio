@@ -53,6 +53,13 @@
     }
   }
 
+  /* Ga je over een tool, dan worden de andere tools zachter. */
+  @media (hover: hover) {
+    ol:has(li:hover) li:not(:hover) {
+      color: var(--muted-color);
+    }
+  }
+
   @media (min-width: 48em) {
     ol {
       grid-template-columns: repeat(2, minmax(0, 1fr));

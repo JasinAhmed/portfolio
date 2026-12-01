@@ -46,14 +46,14 @@ export default function Footer({ page }) {
       {isHome && (
         <p>
           Have an internship or a question?{' '}
-          <a href="/contact">Let’s talk</a>
+          <a href="/contact" data-magnetic>Let’s talk</a>
         </p>
       )}
 
       <ul>
         {socials.map((social) => (
           <li key={social.label}>
-            <a href={social.href}>
+            <a href={social.href} data-magnetic>
               {social.icon}
               {social.label}
             </a>
