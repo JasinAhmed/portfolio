@@ -96,15 +96,12 @@
       animation: fade-up 400ms var(--ease-out);
     }
 
-    /* Progressive enhancement: de tekst kleurt regel voor regel in terwijl je scrolt.
-       Zonder ondersteuning is de tekst gewoon in de normale kleur. */
-    @supports (animation-timeline: view()) and (background-clip: text) {
+    /* Progressive enhancement: de tekst kleurt in terwijl je scrolt.
+       Zonder ondersteuning is de tekst gewoon in de normale kleur.
+       Ik gebruik opacity en geen gradient met background-clip: text. Mobiele browsers
+       tekenen die gradient niet altijd opnieuw bij een themawissel, dan bleef de tekst zwart. */
+    @supports (animation-timeline: view()) {
       > p {
-        background-image: linear-gradient(var(--text-color) 50%, var(--muted-color) 50%);
-        background-size: 100% 200%;
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
         animation: fill-text linear both;
         animation-timeline: view();
         animation-range: cover 15% cover 50%;
@@ -115,10 +112,10 @@
 
 @keyframes fill-text {
   from {
-    background-position-y: 100%;
+    opacity: 0.45;
   }
 
   to {
-    background-position-y: 0%;
+    opacity: 1;
   }
 }

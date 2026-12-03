@@ -66,6 +66,12 @@
   }
 }
 
+/* Kies je zelf licht, dan mag de browser de pagina niet alsnog donker maken.
+   Samsung Internet en Chrome op Android doen dat anders met hun eigen donkere modus. */
+:root[data-theme='light'] {
+  color-scheme: only light;
+}
+
 :root[data-theme='dark'] {
   color-scheme: dark;
 
