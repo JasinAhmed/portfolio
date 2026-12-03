@@ -27,7 +27,7 @@
 }
 
 :root {
-  /* Fallback: browsers zonder light-dark() krijgen het lichte thema. */
+  /* Het lichte thema is de basis. */
   --page-background: #f5f4ef;
   --text-color: #171a17;
   --muted-color: #5a615b;
@@ -49,27 +49,32 @@
   scroll-padding-top: var(--header-height);
 }
 
-/* Progressive enhancement: light-dark() is newly available (2024).
-   De site volgt het systeemthema, de knop in de header overschrijft het. */
-@supports (color: light-dark(#000, #fff)) {
-  :root {
-    color-scheme: light dark;
-
-    --page-background: light-dark(#f5f4ef, #121513);
-    --text-color: light-dark(#171a17, #ecede7);
-    --muted-color: light-dark(#5a615b, #a0a8a1);
-    --accent-color: light-dark(#2e6b40, #8fcf9c);
-    --soft-background: light-dark(#e8e7df, #1c211d);
-    --border-color: light-dark(#cfcec4, #2f3630);
-  }
-
-  [data-theme='light'] {
-    color-scheme: light;
-  }
-
-  [data-theme='dark'] {
+/* De site volgt het systeemthema, de knop in de header overschrijft het.
+   Ik zet de donkere kleuren direct in de variabelen en niet met light-dark():
+   mobiele browsers werken light-dark() in een gradient (zoals de About-tekst)
+   niet altijd bij als je van thema wisselt, waardoor tekst onzichtbaar werd. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
+
+    --page-background: #121513;
+    --text-color: #ecede7;
+    --muted-color: #a0a8a1;
+    --accent-color: #8fcf9c;
+    --soft-background: #1c211d;
+    --border-color: #2f3630;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page-background: #121513;
+  --text-color: #ecede7;
+  --muted-color: #a0a8a1;
+  --accent-color: #8fcf9c;
+  --soft-background: #1c211d;
+  --border-color: #2f3630;
 }
 
 *,

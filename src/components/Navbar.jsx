@@ -53,8 +53,8 @@ export default function Navbar({ page }) {
     return () => observer.disconnect()
   }, [page])
 
-  // Het thema werkt met light-dark(). Zonder ondersteuning toon ik de knop niet.
-  const canToggleTheme = hasJs && CSS.supports('color', 'light-dark(#000, #fff)')
+  // De knop heeft JavaScript nodig, dus zonder JavaScript toon ik hem niet.
+  const canToggleTheme = hasJs
 
   function toggleTheme(event) {
     const root = document.documentElement
