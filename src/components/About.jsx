@@ -7,7 +7,7 @@ export default function About() {
       <h2>About me</h2>
 
       <p>
-        I’m 21 and study Frontend Design &amp; Development at FDND.
+        I’m 22 and study Frontend Design &amp; Development at FDND.
         I like learning by trying things out. When I see something
         on a website and wonder how it works, I try building it myself.
       </p>
